@@ -6,6 +6,7 @@
 #include <Servo.h>
 #include <TimeLib.h>
 #include <Wire.h>
+#include "LightSensor.h"
 const int chipSelect = BUILTIN_SDCARD;
 MS5837 sensor;
 #define RYLR Serial2
@@ -95,7 +96,7 @@ void relay() {
                               // should upload data
             message = 0;      // set the message to null so it doesn't get
                               // interprated twice
-            syringe.writewriteMicroseconds(1000);
+            syringe.writeMicroseconds(1000);
             lights.println("w");
             break;
         }

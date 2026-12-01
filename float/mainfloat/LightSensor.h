@@ -1,5 +1,5 @@
 #include <Wire.h>
-#include "SparkFunISL29125.h"
+#include <SparkFunISL29125.h>
 
 class LightSensor {
 public:
