@@ -1,28 +1,40 @@
 #include <Wire.h>
+#include <random>
 #include <SparkFunISL29125.h>
 
-class LightSensor {
+class LightSensor : public SFE_ISL29125 {
 public:
 
-  void init() {
-    RGB_sensor.init();
+  LightSensor(bool sim) : simulation(sim) {
+    if (!sim) {
+      init();
+    }
   }
 
   double getLux() {
-    unsigned int red = RGB_sensor.readRed();
-    unsigned int green = RGB_sensor.readGreen();
-    unsigned int blue = RGB_sensor.readBlue();
+    if (!simulation) {
+      unsigned int red = readRed();
+      unsigned int green = readGreen();
+      unsigned int blue = readBlue();
 
-    double rLux = (red / MAX_COUNT) * RANGE;
-    double gLux = (green / MAX_COUNT) * RANGE;
-    double bLux = (blue / MAX_COUNT) * RANGE;
+      double rLux = (red / MAX_COUNT) * RANGE;
+      double gLux = (green / MAX_COUNT) * RANGE;
+      double bLux = (blue / MAX_COUNT) * RANGE;
 
-    return (0.2126 * rLux) + (0.7152 * gLux) + (0.0722 * bLux);
+      return (0.2126 * rLux) + (0.7152 * gLux) + (0.0722 * bLux);
+    }
+
+    return randomDouble();
   }
 
 private:
-  SFE_ISL29125 RGB_sensor;
+  double randomDouble() {
+    static std::mt19937 gen(std::random_device{}());
+    std::uniform_real_distribution<double> dist(1, 1000);
+    return dist(gen);
+  }
 
+  bool simulation;
   double MAX_COUNT = 65535.0;
   double RANGE = 10000.0;
 };
